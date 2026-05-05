@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f4f6f9;
+}
+
+.snack-success .mdc-snackbar__surface { background: #4caf50 !important; }
+.snack-error   .mdc-snackbar__surface { background: #f44336 !important; }

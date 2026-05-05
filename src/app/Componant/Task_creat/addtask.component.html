@@ -1,0 +1,51 @@
+<div class="container">
+  <h2>Create Task</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="submit()" class="form-grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Task ID</mat-label>
+      <input matInput formControlName="taskId">
+      <mat-error *ngIf="taskForm.get('taskId')?.hasError('required') && taskForm.get('taskId')?.touched">
+        Task ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Short Description</mat-label>
+      <input matInput formControlName="shortDescription">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="1">Pending</mat-option>
+        <mat-option [value]="2">In Progress</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="isActive">Is Active</mat-checkbox>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Completed Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="compeltedDate">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <div class="full-width">
+      <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Saving...' : 'Create Task' }}
+      </button>
+    </div>
+
+  </form>
+
+  <div *ngIf="message" class="success-message">{{ message }}</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+</div>

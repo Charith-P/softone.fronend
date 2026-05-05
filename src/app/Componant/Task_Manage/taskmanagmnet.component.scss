@@ -1,0 +1,244 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 8px;
+
+  .toolbar-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  .spacer { flex: 1; }
+}
+
+.page-wrapper {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .stat-card {
+    mat-card-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px !important;
+    }
+
+    .stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      mat-icon {
+        color: white;
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+
+      &.total   { background: linear-gradient(135deg, #667eea, #764ba2); }
+      &.pending { background: linear-gradient(135deg, #f093fb, #f5576c); }
+      &.progress{ background: linear-gradient(135deg, #4facfe, #00f2fe); }
+      &.done    { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 0.78rem;
+        color: #888;
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+
+.loader { margin-bottom: 16px; border-radius: 4px; }
+
+
+.error-card {
+  margin-bottom: 16px;
+  border-left: 4px solid red;
+
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+
+.empty-card {
+  .empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px !important;
+
+    .empty-icon {
+      font-size: 80px;
+      width: 80px;
+      height: 80px;
+      color: #ccc;
+    }
+
+    h3 { margin: 16px 0 8px; color: #555; }
+    p  { color: #999; margin-bottom: 24px; }
+  }
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+
+.task-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+  }
+
+  .avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+
+    &.status-1 { background: #fff3e0; mat-icon { color: #ff9800; } }
+    &.status-2 { background: #e3f2fd; mat-icon { color: #2196f3; } }
+    &.status-3 { background: #e8f5e9; mat-icon { color: #4caf50; } }
+  }
+
+  .spacer { flex: 1; }
+
+  .chip-set { margin-left: auto; }
+
+  .chip-status-1 { background: #fff3e0 !important; color: #e65100 !important; }
+  .chip-status-2 { background: #e3f2fd !important; color: #0d47a1 !important; }
+  .chip-status-3 { background: #e8f5e9 !important; color: #1b5e20 !important; }
+
+  .card-content {
+    padding: 16px !important;
+
+    .description {
+      color: #555;
+      margin: 0 0 12px;
+      line-height: 1.6;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.82rem;
+        color: #888;
+
+        .meta-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+  }
+}
+
+.spacer { flex: 1; }
+
+
+.editing-row {
+  background: #e8f0fe !important;
+  transition: background 200ms ease;
+
+  td {
+    border-bottom: 2px solid #1a73e8 !important;
+  }
+}
+
+
+.edit-field {
+  width: 160px;
+  font-size: 0.85rem;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    border-radius: 8px !important;
+  }
+}
+
+.edit-field-sm {
+  width: 120px;
+  font-size: 0.85rem;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    border-radius: 8px !important;
+  }
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-field {
+  width: 300px;
+}
+
+.logout-btn {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: white;
+  }
+}
