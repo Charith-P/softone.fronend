@@ -44,7 +44,7 @@ export class AuthService {
     return localStorage.getItem('isLoggedIn') === 'true';
   }
 
-  // ✅ Used by interceptor to build Authorization header
+ 
   getCredentials(): { username: string; password: string } | null {
     const username = localStorage.getItem('username');
     const password = localStorage.getItem('password');

@@ -51,8 +51,7 @@ export class LoginComponent {
 
     this.authService.login(this.loginForm.value).subscribe({
       next: (res) => {
-        this.loading = false;
-        // Navigate to dashboard or tasks on success
+        this.loading = false;     
         this.router.navigate(['/tasks']);
       },
       error: (err) => {
