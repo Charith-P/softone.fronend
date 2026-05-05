@@ -55,7 +55,7 @@ import { Task } from '../../Model/task.model';
           <mat-select formControlName="status">
             <mat-option [value]="1">Pending</mat-option>
             <mat-option [value]="2">In Progress</mat-option>
-            <mat-option [value]="3">Completed</mat-option>
+            
           </mat-select>
         </mat-form-field>
 
